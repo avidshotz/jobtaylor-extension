@@ -34,7 +34,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["auth.js"],
+      "resources": ["auth.js", "html2canvas.min.js", "jspdf.umd.min.js"],
       "matches": ["<all_urls>"]
     }
   ]

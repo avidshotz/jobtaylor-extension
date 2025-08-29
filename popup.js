@@ -17,64 +17,124 @@ window.onload = function () {
   // PDF Service Configuration
   const PDF_SERVICE_URL = 'https://pdf-service2-5xlwxkuud-avidshotzs-projects.vercel.app/api/success';
 
-  // PDF generation function using Vercel service
+  // Local PDF generation function using html2canvas and jsPDF
   async function generatePDFFromHTML(htmlContent, filename = 'document.pdf') {
-      try {
-          console.log('🚀 Calling PDF service with HTML length:', htmlContent.length);
-          
-          // Check HTML size and warn if too large
-          const htmlBytes = new Blob([htmlContent]).size;
-          const htmlKB = (htmlBytes / 1024).toFixed(1);
-          console.log('📊 HTML content size:', htmlKB, 'KB');
-          
-          if (htmlBytes > 100 * 1024) { // 100KB limit
-              console.warn('⚠️ HTML content is quite large:', htmlKB, 'KB - this might cause issues');
-          }
-          
-          // Create the payload and check its size
-          const payload = { html: htmlContent };
-          const payloadStr = JSON.stringify(payload);
-          const payloadBytes = new Blob([payloadStr]).size;
-          const payloadKB = (payloadBytes / 1024).toFixed(1);
-          
-          console.log('📦 JSON payload size:', payloadKB, 'KB');
-          
-          if (payloadBytes > 200 * 1024) { // 200KB limit
-              throw new Error(`HTML content too large for PDF service (${payloadKB}KB). Try reducing the content size.`);
-          }
-          
-          const response = await fetch(PDF_SERVICE_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: payloadStr
-          });
-
-          console.log('📡 PDF service response:', response.status, response.statusText);
-
-          if (!response.ok) {
-              const errorText = await response.text();
-              console.error('❌ PDF service error:', errorText);
-              throw new Error(`PDF generation failed: ${response.status} ${response.statusText} - ${errorText}`);
-          }
-
-          const pdfBlob = await response.blob();
-          console.log('✅ PDF generated successfully, size:', (pdfBlob.size / 1024).toFixed(1), 'KB');
-          
-          // Convert to base64 for storage
-          return new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = function() {
-                  const base64 = reader.result.split(',')[1]; // Remove data:application/pdf;base64, prefix
-                  resolve(base64);
-              };
-              reader.onerror = reject;
-              reader.readAsDataURL(pdfBlob);
-          });
-      } catch (error) {
-          console.error('💥 PDF generation error:', error);
-          throw error;
-      }
-  }
+    try {
+        console.log('🚀 Generating PDF locally with HTML length:', htmlContent.length);
+        
+        // Check HTML size and warn if too large
+        const htmlBytes = new Blob([htmlContent]).size;
+        const htmlKB = (htmlBytes / 1024).toFixed(1);
+        console.log('📊 HTML content size:', htmlKB, 'KB');
+        
+        if (htmlBytes > 100 * 1024) { // 100KB limit
+            console.warn('⚠️ HTML content is quite large:', htmlKB, 'KB - this might cause issues');
+        }
+        
+        return new Promise((resolve, reject) => {
+            // Create a temporary div to render the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-9999px';
+            tempDiv.style.top = '-9999px';
+            tempDiv.style.width = '800px';
+            tempDiv.style.backgroundColor = 'white';
+            tempDiv.style.padding = '20px';
+            tempDiv.innerHTML = htmlContent;
+            document.body.appendChild(tempDiv);
+            
+            // Load html2canvas and jsPDF from local files
+            const script1 = document.createElement('script');
+            script1.src = chrome.runtime.getURL('html2canvas.min.js');
+            script1.onerror = function() {
+                console.error('Error: Failed to load html2canvas library');
+                document.body.removeChild(tempDiv);
+                reject(new Error('Failed to load html2canvas library'));
+            };
+            
+            const script2 = document.createElement('script');
+            script2.src = chrome.runtime.getURL('jspdf.umd.min.js');
+            script2.onerror = function() {
+                console.error('Error: Failed to load jsPDF library');
+                document.body.removeChild(tempDiv);
+                reject(new Error('Failed to load jsPDF library'));
+            };
+            
+            script1.onload = function() {
+                script2.onload = function() {
+                    // Wait a moment for libraries to initialize
+                    setTimeout(() => {
+                        // Check if libraries loaded properly
+                        if (typeof html2canvas === 'undefined') {
+                            console.error('Error: html2canvas library failed to load');
+                            document.body.removeChild(tempDiv);
+                            reject(new Error('html2canvas library failed to load'));
+                            return;
+                        }
+                        if (typeof window.jspdf === 'undefined') {
+                            console.error('Error: jsPDF library failed to load');
+                            document.body.removeChild(tempDiv);
+                            reject(new Error('jsPDF library failed to load'));
+                            return;
+                        }
+                        
+                        // Generate PDF
+                        html2canvas(tempDiv, {
+                            scale: 2,
+                            useCORS: true,
+                            allowTaint: true,
+                            backgroundColor: '#ffffff',
+                            width: 800,
+                            height: tempDiv.scrollHeight
+                        }).then(canvas => {
+                            const imgData = canvas.toDataURL('image/png');
+                            const { jsPDF } = window.jspdf;
+                            const pdf = new jsPDF({
+                                orientation: 'portrait',
+                                unit: 'mm',
+                                format: 'A4'
+                            });
+                            
+                            const imgWidth = pdf.internal.pageSize.getWidth();
+                            const pageHeight = pdf.internal.pageSize.getHeight();
+                            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                            let heightLeft = imgHeight;
+                            let position = 0;
+                            
+                            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= pageHeight;
+                            
+                            while (heightLeft >= 0) {
+                                position = heightLeft - imgHeight;
+                                pdf.addPage();
+                                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                                heightLeft -= pageHeight;
+                            }
+                            
+                            // Convert to base64 and resolve
+                            const pdfBase64 = pdf.output('datauristring').split(',')[1];
+                            
+                            // Clean up
+                            document.body.removeChild(tempDiv);
+                            
+                            console.log('✅ PDF generated successfully locally');
+                            resolve(pdfBase64);
+                        }).catch(error => {
+                            console.error('Error generating PDF:', error);
+                            document.body.removeChild(tempDiv);
+                            reject(error);
+                        });
+                    }, 100); // Small delay to ensure libraries are ready
+                };
+                document.head.appendChild(script2);
+            };
+            document.head.appendChild(script1);
+        });
+    } catch (error) {
+        console.error('💥 PDF generation error:', error);
+        throw error;
+    }
+}
   
   // Load saved job description, credits, barbie mode, auth state, and resume data from storage
   console.log('🔍 Loading data from chrome storage...');
