@@ -1,0 +1,3 @@
+[submodule "pdf-service3"]
+	path = pdf-service3
+	url = https://github.com/avidshotz/pdf-service3.git
