@@ -1,0 +1,40 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="barbieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff69b4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c71585;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="128" height="128" rx="24" fill="url(#bgGradient)"/>
+  
+  <!-- Document/Resume Icon -->
+  <rect x="32" y="24" width="64" height="80" rx="8" fill="white" stroke="none"/>
+  
+  <!-- Document Fold -->
+  <path d="M 32 24 L 80 24 L 80 32 L 88 32 L 88 104 L 32 104 Z" fill="white" stroke="none"/>
+  
+  <!-- Document Lines -->
+  <rect x="40" y="40" width="40" height="3" fill="#e0e0e0" rx="1.5"/>
+  <rect x="40" y="48" width="35" height="3" fill="#e0e0e0" rx="1.5"/>
+  <rect x="40" y="56" width="42" height="3" fill="#e0e0e0" rx="1.5"/>
+  <rect x="40" y="64" width="38" height="3" fill="#e0e0e0" rx="1.5"/>
+  <rect x="40" y="72" width="36" height="3" fill="#e0e0e0" rx="1.5"/>
+  <rect x="40" y="80" width="33" height="3" fill="#e0e0e0" rx="1.5"/>
+  
+  <!-- R Letter -->
+  <path d="M 45 45 L 45 75 L 55 75 L 65 65 L 70 70 L 70 75 L 80 75 L 80 45 L 55 45 Z" fill="url(#bgGradient)"/>
+  <path d="M 55 45 L 55 65 L 62 65 L 65 62 L 65 58 L 62 55 L 55 55 Z" fill="white"/>
+  
+  <!-- AI/Plus Symbol -->
+  <circle cx="85" cy="45" r="12" fill="white" stroke="none"/>
+  <path d="M 85 39 L 85 51 M 79 45 L 91 45" stroke="url(#bgGradient)" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Subtle Shadow -->
+  <rect x="32" y="24" width="64" height="80" rx="8" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+</svg> 

@@ -1,0 +1,146 @@
+content-new.js:6 🔧 Rezlie content script loaded on: https://www.ziprecruiter.com/jobs-search?location=Irvine%2CCA&search=&lk=YBiq5dA8wNJt-7v6DeYcIQ&page=1
+/jobs-search?location=Irvine%2CCA&search=&lk=YBiq5dA8wNJt-7v6DeYcIQ&page=1:1 [Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
+@sentry.af957dc5.js:1 setInWindow: gtmConsentListeners success:  true
+@sentry.af957dc5.js:1  Refused to connect to 'https://www.google.com/ccm/collect?en=page_view&dr=www.ziprecruiter.com&dl=https%3A%2F%2Fwww.ziprecruiter.com%2Fjobs-search&scrsrc=www.googletagmanager.com&frm=0&rnd=1487440207.1756150499&dt=1%2C000%2B%20Jobs%20(NOW%20HIRING)%20in%20Irvine%2C%20CA%20-%20ZipRecruiter&auid=603123795.1750951216&navt=r&npa=0&gdid=dN2JhM2&gtm=45He58l0v71344112za200zd71344112&gcs=G11-&gcd=13t3l3t3t5l1&dma=0&tag_exp=101509157~103116026~103200004~103233427~104527907~104528500~104684208~104684211~104948813~105102051~105399921~105399923&tft=1756150498751&tfd=2455&apve=1&apvf=f' because it violates the following Content Security Policy directive: "connect-src https://www.ziprecruiter.dev https://www.google-analytics.com https://*.hotjar.com https://*.hotjar.io wss://*.hotjar.com https://tag.tapad.com https://*.ketchcdn.com https://*.ketchjs.com wss://*.twilio.com https://featureassets.org https://prodregistryv2.org https://api.maptiler.com https://*.qualtrics.com https://*.tvpixel.com https://stats.g.doubleclick.net/ https://s.yimg.com https://tr.snapchat.com https://analytics.tiktok.com https://n.clarity.ms https://ziprecruiter.fdcm73.net https://*.ingest.us.sentry.io 'self' https://*.gstatic.com https://*.googleapis.com https://accounts.google.com".
+
+(anonymous) @ @sentry.af957dc5.js:1
+$c @ gtm.js?id=GTM-K48XH2:229
+rm @ gtm.js?id=GTM-K48XH2:405
+sz @ gtm.js?id=GTM-K48XH2:657
+VA @ gtm.js?id=GTM-K48XH2:684
+f @ gtm.js?id=GTM-K48XH2:814
+(anonymous) @ gtm.js?id=GTM-K48XH2:816
+mn @ gtm.js?id=GTM-K48XH2:421
+pp @ gtm.js?id=GTM-K48XH2:441
+AJ @ gtm.js?id=GTM-K48XH2:816
+(anonymous) @ gtm.js?id=GTM-K48XH2:904
+bg @ gtm.js?id=GTM-K48XH2:298
+e @ gtm.js?id=GTM-K48XH2:704
+(anonymous) @ gtm.js?id=GTM-K48XH2:211
+(anonymous) @ gtm.js?id=GTM-K48XH2:705
+(anonymous) @ gtm.js?id=GTM-K48XH2:705
+hC @ gtm.js?id=GTM-K48XH2:705
+lC @ gtm.js?id=GTM-K48XH2:710
+fD @ gtm.js?id=GTM-K48XH2:729
+hD @ gtm.js?id=GTM-K48XH2:731
+i @ @sentry.af957dc5.js:1
+@sentry.af957dc5.js:1  Fetch API cannot load https://www.google.com/ccm/collect?en=page_view&dr=www.ziprecruiter.com&dl=https%3A%2F%2Fwww.ziprecruiter.com%2Fjobs-search&scrsrc=www.googletagmanager.com&frm=0&rnd=1487440207.1756150499&dt=1%2C000%2B%20Jobs%20(NOW%20HIRING)%20in%20Irvine%2C%20CA%20-%20ZipRecruiter&auid=603123795.1750951216&navt=r&npa=0&gdid=dN2JhM2&gtm=45He58l0v71344112za200zd71344112&gcs=G11-&gcd=13t3l3t3t5l1&dma=0&tag_exp=101509157~103116026~103200004~103233427~104527907~104528500~104684208~104684211~104948813~105102051~105399921~105399923&tft=1756150498751&tfd=2455&apve=1&apvf=f. Refused to connect because it violates the document's Content Security Policy.
+(anonymous) @ @sentry.af957dc5.js:1
+$c @ gtm.js?id=GTM-K48XH2:229
+rm @ gtm.js?id=GTM-K48XH2:405
+sz @ gtm.js?id=GTM-K48XH2:657
+VA @ gtm.js?id=GTM-K48XH2:684
+f @ gtm.js?id=GTM-K48XH2:814
+(anonymous) @ gtm.js?id=GTM-K48XH2:816
+mn @ gtm.js?id=GTM-K48XH2:421
+pp @ gtm.js?id=GTM-K48XH2:441
+AJ @ gtm.js?id=GTM-K48XH2:816
+(anonymous) @ gtm.js?id=GTM-K48XH2:904
+bg @ gtm.js?id=GTM-K48XH2:298
+e @ gtm.js?id=GTM-K48XH2:704
+(anonymous) @ gtm.js?id=GTM-K48XH2:211
+(anonymous) @ gtm.js?id=GTM-K48XH2:705
+(anonymous) @ gtm.js?id=GTM-K48XH2:705
+hC @ gtm.js?id=GTM-K48XH2:705
+lC @ gtm.js?id=GTM-K48XH2:710
+fD @ gtm.js?id=GTM-K48XH2:729
+hD @ gtm.js?id=GTM-K48XH2:731
+i @ @sentry.af957dc5.js:1
+www.googletagmanager.com/:1  Refused to frame 'https://www.googletagmanager.com/' because it violates the following Content Security Policy directive: "frame-src 'self' https://*.hotjar.com https://*.qualaroo.com https://gum.criteo.com https://s.amazon-adsystem.com https://bid.g.doubleclick.net https://tr.snapchat.com https://*.gstatic.com https://*.googleapis.com https://accounts.google.com".
+
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('<URL>') does not match the recipient window's origin ('null').
+content-new.js:283 📨 Received message: Object
+content-new.js:46 🔍 Extracting job description from ZipRecruiter (with retry)...
+content-new.js:11 🔍 Extracting job description from ZipRecruiter...
+content-new.js:23 🔍 Page analysis: Object
+content-new.js:35 ZipRecruiter: On search results page, looking for visible job description
+content-new.js:36 💡 Tip: If no job description is found, click on a specific job listing first to view its details
+content-new.js:65 ZipRecruiter: Looking for currently visible job description...
+content-new.js:68 ZipRecruiter: Trying to extract from js_variables script...
+content-new.js:73 ZipRecruiter: Found js_variables data
+content-new.js:100 ZipRecruiter: Found job description at path: getJobDetailsResponse.jobDetails.htmlFullDescription
+content-new.js:112 ZipRecruiter: Raw extracted text length: 4093
+content-new.js:113 ZipRecruiter: Raw extracted text preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service.
+Position Type: Fu...
+content-new.js:140 ZipRecruiter: Filtered text length: 4084
+content-new.js:141 ZipRecruiter: Filtered text preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service. Position Type: Fu...
+content-new.js:156 ZipRecruiter: Final extracted length: 2003
+content-new.js:157 ZipRecruiter: Final extracted preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service. Position Type: Fu...
+job-description-compressor.js:5 🗜️ Compressing job description: Object
+job-description-compressor.js:90 🔍 Applying aggressive resume-focused filtering...
+job-description-compressor.js:134 🔍 Testing filterEEOAndDiversity: Object
+job-description-compressor.js:153 ⚠️ filterEEOAndDiversity wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterBenefitsAndCompensation: Object
+job-description-compressor.js:153 ⚠️ filterBenefitsAndCompensation wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterApplicationInstructions: Object
+job-description-compressor.js:153 ⚠️ filterApplicationInstructions wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterCompanyCulture: Object
+job-description-compressor.js:153 ⚠️ filterCompanyCulture wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterSchedulingAndAvailability: Object
+job-description-compressor.js:149 ✅ Applied filterSchedulingAndAvailability - length: 1898
+job-description-compressor.js:134 🔍 Testing filterZipRecruiterBoilerplate: Object
+job-description-compressor.js:153 ⚠️ filterZipRecruiterBoilerplate wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterFillerWords: Object
+job-description-compressor.js:149 ✅ Applied filterFillerWords - length: 1588
+job-description-compressor.js:116 🔍 Extracting resume-relevant sections...
+job-description-compressor.js:120 ✅ Extracted resume-relevant sections: 1
+job-description-compressor.js:47 🗜️ Compression complete: Object
+content-new.js:288 ✅ Extracted job description: experience working collaboratively ALDI team providing exceptional customer service. Type: 50 | Year 3 - $21.00 | Year 4 - $21.60 | Year 5 - $22.10 Duties Responsibilities: able perform duties without...
+envelope/?sentry_key=38a351fa0172e31557071d9512b93a54&sentry_version=7&sentry_client=sentry.javascr…:1   Failed to load resource: the server responded with a status of 429 ()
+content-new.js:283 📨 Received message: {action: 'extractJobDescription'}
+content-new.js:46 🔍 Extracting job description from ZipRecruiter (with retry)...
+content-new.js:11 🔍 Extracting job description from ZipRecruiter...
+content-new.js:23 🔍 Page analysis: {jobCardsFound: 0, isSearchResultsPage: false, isSearchPageByUrl: true, hasSearchResults: true, currentUrl: 'https://www.ziprecruiter.com/jobs-search?location=…ine%2CCA&search=&lk=bXFrnqCTMiuhdisN2co2mQ&page=1'}
+content-new.js:35 ZipRecruiter: On search results page, looking for visible job description
+content-new.js:36 💡 Tip: If no job description is found, click on a specific job listing first to view its details
+content-new.js:65 ZipRecruiter: Looking for currently visible job description...
+content-new.js:68 ZipRecruiter: Trying to extract from js_variables script...
+content-new.js:73 ZipRecruiter: Found js_variables data
+content-new.js:100 ZipRecruiter: Found job description at path: getJobDetailsResponse.jobDetails.htmlFullDescription
+content-new.js:112 ZipRecruiter: Raw extracted text length: 4093
+content-new.js:113 ZipRecruiter: Raw extracted text preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service.
+Position Type: Fu...
+content-new.js:140 ZipRecruiter: Filtered text length: 4084
+content-new.js:141 ZipRecruiter: Filtered text preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service. Position Type: Fu...
+content-new.js:156 ZipRecruiter: Final extracted length: 2003
+content-new.js:157 ZipRecruiter: Final extracted preview: As a Store Associate, you’ll be responsible for merchandising and stocking product, cashiering, and cleaning to keep the store looking its best. You’ll enhance the customer shopping experience by working collaboratively with the ALDI team and providing exceptional customer service. Position Type: Fu...
+job-description-compressor.js:5 🗜️ Compressing job description: {originalLength: 2003, targetLength: 800}
+job-description-compressor.js:90 🔍 Applying aggressive resume-focused filtering...
+job-description-compressor.js:134 🔍 Testing filterEEOAndDiversity: {currentLength: 2003, wouldResultIn: 2003, reduction: '0%'}
+job-description-compressor.js:153 ⚠️ filterEEOAndDiversity wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterBenefitsAndCompensation: {currentLength: 2003, wouldResultIn: 2003, reduction: '0%'}
+job-description-compressor.js:153 ⚠️ filterBenefitsAndCompensation wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterApplicationInstructions: {currentLength: 2003, wouldResultIn: 2003, reduction: '0%'}
+job-description-compressor.js:153 ⚠️ filterApplicationInstructions wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterCompanyCulture: {currentLength: 2003, wouldResultIn: 2003, reduction: '0%'}
+job-description-compressor.js:153 ⚠️ filterCompanyCulture wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterSchedulingAndAvailability: {currentLength: 2003, wouldResultIn: 1898, reduction: '5%'}
+job-description-compressor.js:149 ✅ Applied filterSchedulingAndAvailability - length: 1898
+job-description-compressor.js:134 🔍 Testing filterZipRecruiterBoilerplate: {currentLength: 1898, wouldResultIn: 1898, reduction: '0%'}
+job-description-compressor.js:153 ⚠️ filterZipRecruiterBoilerplate wouldn't help reach target length, skipping
+job-description-compressor.js:134 🔍 Testing filterFillerWords: {currentLength: 1898, wouldResultIn: 1588, reduction: '16%'}
+job-description-compressor.js:149 ✅ Applied filterFillerWords - length: 1588
+job-description-compressor.js:116 🔍 Extracting resume-relevant sections...
+job-description-compressor.js:120 ✅ Extracted resume-relevant sections: 1
+job-description-compressor.js:47 🗜️ Compression complete: {originalLength: 2003, compressedLength: 703, reduction: '65%'}
+content-new.js:288 ✅ Extracted job description: experience working collaboratively ALDI team providing exceptional customer service. Type: 50 | Year 3 - $21.00 | Year 4 - $21.60 | Year 5 - $22.10 Duties Responsibilities: able perform duties without...

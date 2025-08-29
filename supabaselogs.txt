@@ -1,0 +1,126 @@
+event_message,event_type,function_id,id,level,timestamp
+"OpenAI API error: {
+  error: {
+    message: ""This model's maximum context length is 8192 tokens. However, you requested 9735 tokens (5735 in the messages, 4000 in the completion). Please reduce the length of the messages or completion."",
+    type: ""invalid_request_error"",
+    param: ""messages"",
+    code: ""context_length_exceeded""
+  }
+}
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,ca658f24-aeb9-4e30-b559-bd934706a30f,error,1756139582420000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,7974aec6-0bf6-4450-9c4b-a884fd8c202c,log,1756139580190000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,ced10e66-ff3b-42bd-9af9-57effa652b1a,log,1756139579957000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,f9703c08-eb24-424e-b356-b09e95c44ed7,log,1756139579951000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,f544c52f-48ac-4472-af07-644d0efcded1,log,1756139579831000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,dbf599cb-5472-4bb7-a92d-e4008f443c40,log,1756139579826000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,61a5484c-e0d4-403f-ae1c-17a9ade65120,log,1756139143614000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,5f10eb2a-e443-40b4-83b7-70ae675644d3,log,1756139143485000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,38708f8d-c38e-4927-bf86-990e8c109cb8,log,1756139065903000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,caf354a3-d7ab-4c3c-a029-c0f5c72db962,log,1756139065739000
+"OpenAI API error: {
+  error: {
+    message: ""This model's maximum context length is 8192 tokens. However, you requested 9735 tokens (5735 in the messages, 4000 in the completion). Please reduce the length of the messages or completion."",
+    type: ""invalid_request_error"",
+    param: ""messages"",
+    code: ""context_length_exceeded""
+  }
+}
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,143ba2bb-dc40-4776-8b0c-7200f3bb2205,error,1756138948772000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,50e17789-efd2-44e5-b664-11d80449d3e9,log,1756138943722000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,4f14e0e8-1627-44bf-a332-8a297f2a1faa,log,1756138943607000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,6034fe78-4876-4430-85fe-0c6fac5dc8d2,log,1756138943601000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,c8793e65-7cc7-4dc3-a28b-6fecbe786006,log,1756138943477000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,d309ab27-fa5a-4ff3-ac92-945229303f7d,log,1756138943471000
+"OpenAI API error: {
+  error: {
+    message: ""This model's maximum context length is 8192 tokens. However, you requested 9735 tokens (5735 in the messages, 4000 in the completion). Please reduce the length of the messages or completion."",
+    type: ""invalid_request_error"",
+    param: ""messages"",
+    code: ""context_length_exceeded""
+  }
+}
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,fde1181f-54ea-46c2-b52c-26fa6ccc772d,error,1756138866982000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,901d5416-078d-4604-9a9b-6b1008110c17,log,1756138866039000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,027f3116-2ea7-48a1-81fd-e3d36aadf3b4,log,1756138865894000
+booted (time: 37ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,1eda7ea5-19af-4eca-9001-c48ec6eff113,log,1756138865887000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,53eb47bf-b71e-48ed-9e63-7577fc9dec36,log,1756138865716000
+booted (time: 40ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,b474e1cc-e7eb-4509-a560-bd9dc1fd8c57,log,1756138865709000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,49765a2f-aff7-41a4-ba18-a8e965e6b186,log,1756138773439000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,0d831970-2e3c-47fe-99db-48791ddad3ca,log,1756138573432000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,d86fada5-2cbf-45ae-9b89-16b3af640d43,log,1756138573427000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,4861f7ba-5717-404f-9e69-ae531a6a6dba,log,1756137981949000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,3a07ab49-5ed5-4a7b-842d-1be55991222f,log,1756137805092000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,fb77d530-9d0f-4480-824d-f908de909082,log,1756137781942000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,7b8b5ff6-987c-425f-b039-a8bf6e458d86,log,1756137781937000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,aa8bdbb5-9ff9-4db8-9c1d-21b58cd60b63,log,1756137680364000
+"OpenAI API error: {
+  error: {
+    message: ""This model's maximum context length is 8192 tokens. However, you requested 9735 tokens (5735 in the messages, 4000 in the completion). Please reduce the length of the messages or completion."",
+    type: ""invalid_request_error"",
+    param: ""messages"",
+    code: ""context_length_exceeded""
+  }
+}
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,e1b45750-0e4c-44b7-8b39-ec967a6b06a9,error,1756137606485000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,fe143fbb-09b2-4415-8377-867737384616,log,1756137605282000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,36e21d66-c843-4338-9442-1f5268f58348,log,1756137605082000
+booted (time: 38ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,287a1512-61b1-46e5-8018-da3483d4772a,log,1756137605075000
+"OpenAI API error: {
+  error: {
+    message: ""This model's maximum context length is 8192 tokens. However, you requested 9735 tokens (5735 in the messages, 4000 in the completion). Please reduce the length of the messages or completion."",
+    type: ""invalid_request_error"",
+    param: ""messages"",
+    code: ""context_length_exceeded""
+  }
+}
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,a611d889-c07b-4ccc-8ecd-47b2eac8f628,error,1756137481238000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,4c44a222-2175-4908-b423-f790dbb663d6,log,1756137480505000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,75218cfc-3136-4672-b1c2-af8ea54cc247,log,1756137480354000
+booted (time: 32ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,430e9aaf-4051-4221-9109-9a329c37cb52,log,1756137480349000
+shutdown,Shutdown,a9776cb1-106b-4ab1-a933-a7c8effd47c7,6f6314a7-7e1d-4ae2-86a1-edab5b779370,log,1756137097220000
+"Credits decremented for user 37eb3267-ffec-453c-9f8f-63896c09f199. Remaining: 150
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,7bde2d37-2988-4c1c-bcee-5d3318062d00,log,1756136927939000
+"🧹 Content cleaned: removed nested HTML declarations and sanitized title
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,73775680-e06e-4598-b725-6f5b0e5e2394,log,1756136927612000
+"📊 Generated HTML size: 1.5KB for Professional Resume
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,f18e7522-69a5-4de3-960f-1ca6013388ab,log,1756136927612000
+"🧹 Content cleaned: removed nested HTML declarations and sanitized title
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,75d03472-2cc0-403e-9a4c-0db7c4e3bc5d,log,1756136927612000
+"📊 Generated HTML size: 2.1KB for Cover Letter
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,a96f1817-7d7c-4370-9cc8-8e4a279f2e88,log,1756136927612000
+"Final content lengths: { resumeContent: 1858, coverLetterContent: 1449 }
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,00dfeff7-eea2-4cf8-a992-76e8c6214cb1,log,1756136927611000
+"Cover Letter Match: true
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,d92192a4-b0f6-414b-a69d-f25e1898cb71,log,1756136927610000
+"Resume Match: true
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,e01b3ec4-4205-43d9-9ba8-95959f4fa041,log,1756136927610000
+"OpenAI Response Length: 3381
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,422d0ae5-ae57-4837-8971-0e153619f3f6,log,1756136927610000
+"OpenAI Response: ===RESUME===
+<!DOCTYPE html><html><head><style>body{font-family:'Times New Roman',Times,serif;margin:40px;color:#000}.name{font-size:21pt;font-weight:bold;font-style:italic;text-align:center;margin-bottom:5px}.contact{font-size:8pt;text-align:center;margin-bottom:20px}h2{font-size:14pt;font-weight:bold;margin-top:20px;margin-bottom:10px}.education,.experience,.additional{font-size:12pt}.experience-entry{margin-bottom:15px}.company-line{display:flex;justify-content:space-between;font-size:12pt;font-weight:bold}.company-type-line{display:flex;justify-content:space-between;font-size:10pt;font-weight:bold}.job-title{font-size:11pt;font-weight:bold;margin-top:3px;margin-bottom:3px}ul{padding-left:20px;margin:5px 0}ul li{list-style-type:""- "";font-size:9pt;margin-bottom:3px}.skills-header{font-size:7pt;font-weight:bold;margin-top:10px}.skills{font-size:7pt}@media print{body{margin:20mm;color:#000;background:#fff}a{color:#000;text-decoration:none}}</style></head><body><div class=""name"">[CANDIDATE NAME]</div><div class=""contact"">[PHONE] - [EMAIL] - [LINKEDIN] - [PORTFOLIO]</div><h2>Education</h2><div class=""education"">High School Diploma<br>[SCHOOL NAME] — [YEAR]</div><h2>Relevant Experience</h2><div class=""experience""><div class=""experience-entry""><div class=""company-line""><div>[COMPANY NAME]</div><div>[LOCATION]</div></div><div class=""company-type-line""><div>[COMPANY TYPE/INDUSTRY]</div><div>[DATE RANGE]</div></div><div class=""job-title"">[JOB TITLE]</div><ul><li>[KEY ACHIEVEMENT]</li><li>[KEY ACHIEVEMENT]</li><li>[KEY ACHIEVEMENT]</li></ul></div></div><h2>Additional Experience</h2><div class=""additional"">[COMPRESSED ONE-LINE EXPERIENCES: Company - Job Title (Date Range)]</div><h2>Additional</h2><div class=""skills-header"">Skills</div><div class=""skills"">Cash Handling, Customer Service, Teamwork, Communication, Computer Literacy</div></body></html>
+===END_RESUME===
+
+===COVER_LETTER===
+<div style=""font-family:Arial,sans-serif;font-size:12px;line-height:1.4;max-width:600px;margin:0 auto""><div style=""margin-bottom:20px"">Monday, August 25, 2025</div><div style=""margin-bottom:20px"">Dear Hiring Manager,</div><div style=""margin-bottom:15px"">I am writing to express my interest in the open position at St. Regis Hotels & Resorts. As an experienced professional with a strong background in customer service and cash handling, I am confident that I can make a significant contribution to your team.</div><div style=""margin-bottom:15px"">Throughout my career, I have demonstrated my ability to handle cash transactions accurately, maintain a secure bank, and resolve discrepancies promptly. I am well-versed in following company policies and procedures, and I have a track record of maintaining a clean and organized workstation. My experience has also equipped me with strong communication skills, which I use to anticipate and address guests' service needs and to develop positive working relationships with my colleagues.</div><div style=""margin-bottom:15px"">I am excited about the opportunity to bring my unique blend of skills and experience to St. Regis Hotels & Resorts, and I am eager to contribute to your team's commitment to delivering exquisite experiences for your guests. I look forward to the possibility of discussing this exciting opportunity with you.</div><div style=""margin-top:30px"">Sincerely,<br>[YOUR NAME]</div></div>
+===END_COVER_LETTER===
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,a589ccae-5c6c-4a3e-af89-bccd5cf7b98d,log,1756136927610000
+"✅ User authenticated successfully
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,23719327-dc09-40bd-bc8d-6802b0e97f3f,log,1756136897593000
+"Listening on http://localhost:9999/
+",Log,a9776cb1-106b-4ab1-a933-a7c8effd47c7,46be4706-2fad-498e-ace5-34b387b54630,log,1756136897212000
+booted (time: 28ms),Boot,a9776cb1-106b-4ab1-a933-a7c8effd47c7,fe78e124-9bd3-4fd8-a4a7-e8d2115b4322,log,1756136897207000
