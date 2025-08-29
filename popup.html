@@ -78,20 +78,20 @@
 
     body {
       font-family: var(--font-family);
-      padding: var(--spacing-lg);
+      padding: var(--spacing-md);
       width: 360px;
-      height: 420px;
+      height: 520px;
       background: var(--bg-primary);
       color: var(--text-primary);
       margin: 0;
       line-height: 1.4;
       position: relative;
-      overflow: hidden;
+      overflow-y: auto;
       font-weight: 300;
     }
 
     /* Subtle Scan Lines Effect */
-    body::before {
+    body::after {
       content: '';
       position: fixed;
       top: 0;
@@ -118,6 +118,8 @@
       80% { transform: translate(1px, -1px); }
     }
 
+
+
          /* Logo Section - Compact */
      .logo {
        display: flex;
@@ -134,23 +136,42 @@
        margin-left: var(--spacing-sm);
      }
 
-     .logo-header {
-       display: flex;
-       align-items: center;
-       justify-content: space-between;
-       margin-bottom: 2px;
-     }
+              .logo-header {
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           margin-bottom: 2px;
+         }
 
-    .logo::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
-      box-shadow: var(--glow-subtle);
-    }
+         .header-controls {
+           display: flex;
+           align-items: center;
+           gap: var(--spacing-sm);
+         }
+
+         .login-btn-compact {
+           padding: var(--spacing-xs) var(--spacing-sm);
+           font-size: var(--font-size-xs);
+           background: var(--bg-tertiary);
+           border: 1px solid var(--blue-subtle);
+           color: var(--neon-blue);
+           font-weight: 500;
+           cursor: pointer;
+           transition: all var(--transition-normal);
+           border-radius: var(--radius-sm);
+           width: auto;
+           min-width: 60px;
+           backdrop-filter: blur(10px);
+         }
+
+         .login-btn-compact:hover {
+           background: var(--blue-very-subtle);
+           border-color: var(--neon-blue);
+           box-shadow: var(--glow-blue);
+           transform: translateY(-1px);
+         }
+
+
 
          .rezlie-icon {
        width: 28px;
@@ -268,7 +289,7 @@
     }
 
     .upload-section h3 {
-      margin: 0 0 var(--spacing-sm) 0;
+      margin: 0 0 var(--spacing-xs) 0;
       font-size: var(--font-size-xs);
       font-weight: 600;
       color: var(--neon-blue);
@@ -278,9 +299,9 @@
 
     .file-select-container {
       display: flex;
-      align-items: flex-end;
-      gap: var(--spacing-sm);
-      margin-bottom: var(--spacing-sm);
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xs);
     }
 
     .file-input-wrapper {
@@ -299,14 +320,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 32px;
+      width: 32px;
+      height: 28px;
       background: var(--bg-tertiary);
       color: var(--neon-blue);
       border: 1px solid var(--blue-subtle);
       border-radius: var(--radius-sm);
       cursor: pointer;
-      font-size: 16px;
+      font-size: 14px;
+      font-weight: 600;
       transition: all var(--transition-normal);
       box-shadow: 0 0 10px rgba(0, 255, 255, 0.15);
       backdrop-filter: blur(10px);
@@ -333,13 +355,174 @@
     }
 
     .file-info {
-      margin-top: var(--spacing-sm);
+      margin-top: var(--spacing-xs);
       font-size: var(--font-size-xs);
       color: var(--text-secondary);
-      line-height: 1.3;
+      line-height: 1.2;
       transition: all var(--transition-fast);
       font-family: var(--font-family);
       opacity: 0.8;
+    }
+
+    /* Resume List */
+    .resume-list {
+      margin-top: var(--spacing-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--blue-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .resume-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--blue-subtle);
+      border-bottom: 1px solid var(--blue-subtle);
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .resume-count {
+      color: var(--neon-blue);
+      font-size: var(--font-size-xs);
+    }
+
+    .resume-items {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .resume-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .resume-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: transparent;
+      transition: all var(--transition-normal);
+    }
+
+    .resume-item:hover {
+      background: var(--blue-very-subtle);
+      transform: translateX(2px);
+    }
+
+    .resume-item:hover::before {
+      background: var(--neon-blue);
+    }
+
+    .resume-item.selected {
+      background: var(--blue-subtle);
+      border-left: 3px solid var(--neon-blue);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+
+    .resume-item.selected::before {
+      background: var(--neon-blue);
+    }
+
+    .resume-item-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      flex: 1;
+    }
+
+    .resume-item-icon {
+      font-size: var(--font-size-sm);
+      color: var(--neon-blue);
+    }
+
+    .resume-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .resume-item-name {
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .resume-item-date {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    .resume-item-actions {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .resume-item-indicator {
+      position: absolute;
+      right: var(--spacing-sm);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-blue);
+      font-weight: bold;
+      font-size: var(--font-size-sm);
+      opacity: 0.7;
+      transition: all var(--transition-normal);
+    }
+
+    .resume-item:hover .resume-item-indicator {
+      opacity: 1;
+      transform: translateY(-50%) translateX(-2px);
+    }
+
+    .resume-item.selected .resume-item-indicator {
+      opacity: 1;
+      color: var(--neon-blue);
+    }
+
+    .resume-action-btn {
+      padding: 4px 8px;
+      font-size: var(--font-size-xs);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--blue-subtle);
+      color: var(--neon-blue);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .resume-action-btn:hover {
+      background: var(--blue-very-subtle);
+      border-color: var(--neon-blue);
+    }
+
+    .resume-action-btn.delete {
+      color: #ff6b6b;
+      border-color: #ff6b6b;
+    }
+
+    .resume-action-btn.delete:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .resume-item.empty {
+      padding: var(--spacing-md);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: var(--font-size-xs);
+      font-style: italic;
     }
 
                                                  /* Compact Create Buttons */
@@ -347,8 +530,9 @@
            display: flex;
            flex-direction: column;
            gap: var(--spacing-sm);
-           margin-bottom: 20px;
-           margin-top: 8px;
+           margin-bottom: var(--spacing-lg);
+           margin-top: var(--spacing-lg);
+           padding: var(--spacing-md);
          }
 
     /* Sleek Buttons */
@@ -426,10 +610,50 @@
       transform: translateY(-1px);
     }
 
+    /* Shiny Button Animation */
+    button.shiny {
+      background: linear-gradient(45deg, var(--neon-blue), var(--blue-light), var(--neon-blue));
+      background-size: 200% 200%;
+      border-color: var(--neon-blue);
+      color: var(--bg-primary);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.3);
+      animation: shinyGlow 2s ease-in-out infinite, buttonPulse 1.5s ease-in-out infinite;
+      transform: translateY(-2px);
+    }
+
+    button.shiny:hover {
+      background: linear-gradient(45deg, var(--blue-light), var(--neon-blue), var(--blue-light));
+      background-size: 200% 200%;
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.8), 0 0 80px rgba(0, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    @keyframes shinyGlow {
+      0%, 100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), 0 0 60px rgba(0, 255, 255, 0.3);
+      }
+      50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 40px rgba(0, 255, 255, 0.8), 0 0 80px rgba(0, 255, 255, 0.4);
+      }
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% {
+        transform: translateY(-2px) scale(1);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.02);
+      }
+    }
+
     /* Compact Results Section */
     .results-section {
       display: none;
-      padding: var(--spacing-md);
+      padding: var(--spacing-sm);
       background: var(--bg-glass);
       border-radius: var(--radius-md);
       border: 1px solid var(--blue-subtle);
@@ -437,7 +661,8 @@
       position: relative;
       z-index: 2;
       backdrop-filter: blur(10px);
-      margin-top: var(--spacing-md);
+      margin-top: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
     }
 
     .results-section.show {
@@ -472,15 +697,16 @@
     }
 
     .action-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--spacing-sm);
+      display: flex;
+      justify-content: center;
       margin-top: var(--spacing-sm);
     }
 
     .action-buttons button {
       padding: var(--spacing-xs) var(--spacing-sm);
       font-size: var(--font-size-xs);
+      width: auto;
+      min-width: 120px;
     }
 
     /* Compact Resume Preview */
@@ -601,7 +827,10 @@
         .barbie-toggle {
           display: flex;
           align-items: center;
+          gap: var(--spacing-xs);
         }
+
+
 
         .barbie-btn {
           position: relative;
@@ -615,6 +844,8 @@
           box-shadow: 0 0 10px rgba(0, 255, 255, 0.15);
           padding: 0;
           overflow: hidden;
+          z-index: 10;
+          pointer-events: auto;
         }
 
         .barbie-btn:hover {
@@ -652,7 +883,7 @@
          color: var(--barbie-text-primary);
        }
 
-       body.barbie-mode::before {
+       body.barbie-mode::after {
          background: repeating-linear-gradient(
            0deg,
            transparent,
@@ -683,10 +914,7 @@
           color: var(--barbie-text-secondary);
         }
 
-        body.barbie-mode .logo::after {
-          background: linear-gradient(90deg, transparent, var(--barbie-pink), transparent);
-          box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
-        }
+
 
         body.barbie-mode .credits-section {
           background: var(--barbie-bg-glass);
@@ -1029,6 +1257,335 @@
          box-shadow: var(--barbie-glow);
          color: var(--barbie-dark-pink);
        }
+
+       body.barbie-mode .login-btn-compact {
+         background: var(--barbie-bg-tertiary);
+         border: var(--barbie-border-subtle);
+         color: var(--barbie-pink);
+       }
+
+       body.barbie-mode .login-btn-compact:hover {
+         background: var(--barbie-very-subtle);
+         border-color: var(--barbie-pink);
+         box-shadow: var(--barbie-glow);
+         color: var(--barbie-dark-pink);
+       }
+
+
+
+       /* Job Title Display */
+       .job-title-display {
+         background: var(--blue-subtle);
+         color: var(--text-primary);
+         padding: var(--spacing-sm) var(--spacing-md);
+         border-radius: var(--radius-sm);
+         margin-bottom: var(--spacing-sm);
+         font-weight: 700;
+         font-size: var(--font-size-sm);
+         border-left: 4px solid var(--neon-blue);
+         animation: fadeIn 0.3s ease-in-out;
+         box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+         text-align: center;
+         letter-spacing: 0.5px;
+         text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+       }
+
+       body.barbie-mode .job-title-display {
+         background: var(--barbie-pink-subtle);
+         border-left-color: var(--barbie-pink);
+         box-shadow: 0 0 10px rgba(255, 105, 180, 0.1);
+       }
+
+       /* Job Description Text Box */
+       .job-desc-text-box {
+         margin-bottom: var(--spacing-sm);
+         padding: var(--spacing-sm);
+         background: var(--bg-glass);
+         border: 1px solid var(--blue-subtle);
+         border-radius: var(--radius-md);
+         box-shadow: 0 0 15px rgba(0, 255, 255, 0.15);
+         backdrop-filter: blur(10px);
+         position: relative;
+         z-index: 2;
+         transition: all var(--transition-normal);
+       }
+
+       .job-desc-text-box:hover {
+         border-color: var(--neon-blue);
+         box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+         transform: translateY(-1px);
+       }
+
+       .text-box-header {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         margin-bottom: var(--spacing-xs);
+       }
+
+       .header-buttons {
+         display: flex;
+         gap: var(--spacing-xs);
+       }
+
+       .job-desc-text-box label {
+         font-size: var(--font-size-xs);
+         font-weight: 600;
+         color: var(--neon-blue);
+         letter-spacing: 0.3px;
+         text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+         margin: 0;
+       }
+
+       .manual-input-btn,
+       .scrape-again-btn {
+         padding: var(--spacing-xs) var(--spacing-sm);
+         font-size: var(--font-size-xs);
+         background: var(--bg-tertiary);
+         border: 1px solid var(--blue-subtle);
+         color: var(--neon-blue);
+         font-weight: 500;
+         cursor: pointer;
+         transition: all var(--transition-normal);
+         border-radius: var(--radius-sm);
+         width: auto;
+         backdrop-filter: blur(10px);
+       }
+
+       .manual-input-btn:hover,
+       .scrape-again-btn:hover {
+         background: var(--blue-very-subtle);
+         border-color: var(--neon-blue);
+         box-shadow: var(--glow-blue);
+         transform: translateY(-1px);
+       }
+
+       .manual-input-btn:disabled,
+       .scrape-again-btn:disabled {
+         opacity: 0.5;
+         cursor: not-allowed;
+         transform: none;
+       }
+
+       .manual-input-btn.active {
+         background: var(--blue-very-subtle);
+         border-color: var(--neon-blue);
+         box-shadow: var(--glow-blue);
+       }
+
+       .job-desc-text-box textarea {
+         width: 100%;
+         min-height: 80px;
+         padding: var(--spacing-sm);
+         border: 1px solid var(--blue-subtle);
+         border-radius: var(--radius-sm);
+         font-size: var(--font-size-sm);
+         font-family: var(--font-family);
+         background: var(--bg-secondary);
+         color: var(--text-primary);
+         transition: all var(--transition-normal);
+         box-shadow: inset 0 0 0 var(--blue-very-subtle);
+         backdrop-filter: blur(10px);
+         resize: vertical;
+         line-height: 1.4;
+         margin-bottom: var(--spacing-xs);
+       }
+
+       .job-desc-text-box textarea:focus {
+         outline: none;
+         border-color: var(--neon-blue);
+         box-shadow: inset 0 0 0 var(--blue-very-subtle), 0 0 15px rgba(0, 255, 255, 0.2);
+         background: var(--bg-tertiary);
+         transform: translateY(-1px);
+       }
+
+       .job-desc-text-box textarea:hover {
+         border-color: var(--blue-subtle);
+         box-shadow: inset 0 0 0 var(--blue-very-subtle), 0 0 10px rgba(0, 255, 255, 0.1);
+       }
+
+       .text-box-info {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         font-size: var(--font-size-xs);
+         color: var(--text-secondary);
+         opacity: 0.8;
+         transition: all var(--transition-fast);
+         margin-top: var(--spacing-xs);
+         padding: var(--spacing-xs);
+         border-radius: var(--radius-sm);
+         background: rgba(0, 255, 255, 0.05);
+         border: 1px solid rgba(0, 255, 255, 0.1);
+       }
+
+       .char-count {
+         font-weight: 500;
+         color: var(--text-muted);
+       }
+
+       .scrape-status {
+         font-weight: 500;
+         transition: all var(--transition-fast);
+         display: flex;
+         align-items: center;
+         gap: 4px;
+       }
+
+       .scrape-status::before {
+         content: '';
+         width: 6px;
+         height: 6px;
+         border-radius: 50%;
+         background: currentColor;
+         animation: statusPulse 2s ease-in-out infinite;
+       }
+
+       @keyframes statusPulse {
+         0%, 100% { opacity: 0.6; transform: scale(1); }
+         50% { opacity: 1; transform: scale(1.2); }
+       }
+
+       .scrape-status.success {
+         color: var(--neon-blue);
+         text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+       }
+
+       .scrape-status.warning {
+         color: #ff9800;
+         text-shadow: 0 0 6px rgba(255, 152, 0, 0.3);
+       }
+
+       .scrape-status.error {
+         color: #f44336;
+         text-shadow: 0 0 6px rgba(244, 67, 54, 0.3);
+       }
+
+       .scrape-status.loading {
+         color: #2196f3;
+         text-shadow: 0 0 6px rgba(33, 150, 243, 0.3);
+       }
+
+       /* Barbie Mode Job Description Text Box */
+       body.barbie-mode .job-desc-text-box {
+         background: var(--barbie-bg-glass);
+         border: var(--barbie-border-subtle);
+         box-shadow: 0 0 15px rgba(255, 105, 180, 0.15);
+       }
+
+       body.barbie-mode .job-desc-text-box:hover {
+         border-color: var(--barbie-pink);
+         box-shadow: 0 0 20px rgba(255, 105, 180, 0.25);
+       }
+
+       body.barbie-mode .job-desc-text-box label {
+         color: var(--barbie-pink);
+         text-shadow: 0 0 6px rgba(255, 105, 180, 0.3);
+       }
+
+       body.barbie-mode .job-desc-text-box textarea {
+         background: var(--barbie-bg-secondary);
+         color: var(--barbie-text-primary);
+         border: var(--barbie-border-subtle);
+         box-shadow: inset 0 0 0 var(--barbie-very-subtle);
+       }
+
+       body.barbie-mode .job-desc-text-box textarea:focus {
+         border-color: var(--barbie-pink);
+         box-shadow: inset 0 0 0 var(--barbie-very-subtle), 0 0 15px rgba(255, 105, 180, 0.2);
+         background: var(--barbie-bg-tertiary);
+       }
+
+       body.barbie-mode .scrape-status.success {
+         color: var(--barbie-pink);
+         text-shadow: 0 0 6px rgba(255, 105, 180, 0.3);
+       }
+
+       /* Custom Scrollbar */
+       body::-webkit-scrollbar {
+         width: 6px;
+       }
+
+       body::-webkit-scrollbar-track {
+         background: var(--bg-secondary);
+         border-radius: 3px;
+       }
+
+       body::-webkit-scrollbar-thumb {
+         background: var(--blue-subtle);
+         border-radius: 3px;
+         box-shadow: 0 0 6px rgba(0, 255, 255, 0.2);
+       }
+
+       body::-webkit-scrollbar-thumb:hover {
+         background: var(--neon-blue);
+         box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+       }
+
+       body.barbie-mode::-webkit-scrollbar-track {
+         background: var(--barbie-bg-secondary);
+       }
+
+       body.barbie-mode::-webkit-scrollbar-thumb {
+         background: var(--barbie-subtle);
+         box-shadow: 0 0 6px rgba(255, 105, 180, 0.2);
+       }
+
+       body.barbie-mode::-webkit-scrollbar-thumb:hover {
+         background: var(--barbie-pink);
+         box-shadow: 0 0 10px rgba(255, 105, 180, 0.4);
+       }
+
+       body.barbie-mode .manual-input-btn,
+       body.barbie-mode .scrape-again-btn {
+         background: var(--barbie-bg-tertiary);
+         border: var(--barbie-border-subtle);
+         color: var(--barbie-pink);
+       }
+
+       body.barbie-mode .manual-input-btn:hover,
+       body.barbie-mode .scrape-again-btn:hover {
+         background: var(--barbie-very-subtle);
+         border-color: var(--barbie-pink);
+         box-shadow: var(--barbie-glow);
+         color: var(--barbie-dark-pink);
+       }
+
+       body.barbie-mode .manual-input-btn.active {
+         background: var(--barbie-very-subtle);
+         border-color: var(--barbie-pink);
+         box-shadow: var(--barbie-glow);
+       }
+
+       /* Barbie Mode Shiny Button */
+       body.barbie-mode button.shiny {
+         background: linear-gradient(45deg, var(--barbie-pink), var(--barbie-light-pink), var(--barbie-pink));
+         background-size: 200% 200%;
+         border-color: var(--barbie-pink);
+         color: var(--barbie-bg-primary);
+         text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+         box-shadow: 0 0 30px rgba(255, 105, 180, 0.6), 0 0 60px rgba(255, 105, 180, 0.3);
+         animation: barbieShinyGlow 2s ease-in-out infinite, buttonPulse 1.5s ease-in-out infinite;
+       }
+
+       body.barbie-mode button.shiny:hover {
+         background: linear-gradient(45deg, var(--barbie-light-pink), var(--barbie-pink), var(--barbie-light-pink));
+         background-size: 200% 200%;
+         box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), 0 0 80px rgba(255, 105, 180, 0.4);
+       }
+
+       @keyframes barbieShinyGlow {
+         0%, 100% {
+           background-position: 0% 50%;
+           box-shadow: 0 0 30px rgba(255, 105, 180, 0.6), 0 0 60px rgba(255, 105, 180, 0.3);
+         }
+         50% {
+           background-position: 100% 50%;
+           box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), 0 0 80px rgba(255, 105, 180, 0.4);
+         }
+       }
+
+
      </style>
 </head>
 <body>
@@ -1036,11 +1593,15 @@
      <div class="logo-content">
       <div class="logo-header">
         <h2 class="glitch-text">Rezlie</h2>
-        <!-- Barbie Mode Toggle -->
-        <div class="barbie-toggle">
-          <button id="barbieModeBtn" class="barbie-btn">
-            <span class="toggle-slider"></span>
-          </button>
+        <div class="header-controls">
+          <!-- Login Button -->
+          <button id="loginBtn" class="login-btn-compact">Get Hired</button>
+          <!-- Barbie Mode Toggle -->
+          <div class="barbie-toggle">
+            <button id="barbieModeBtn" class="barbie-btn">
+              <span class="toggle-slider"></span>
+            </button>
+          </div>
         </div>
       </div>
       <div class="logo-subtitle">a custom ai powered resume and cover letter for every job you open.</div>
@@ -1083,51 +1644,58 @@
     <div id="authMessage" class="auth-message"></div>
   </div>
 
-  <!-- Login Button -->
-  <div class="login-section fade-in">
-    <button id="loginBtn" class="login-btn">Sign In to Tailor 3 Resumes</button>
-  </div>
+
 
   <div class="upload-section fade-in">
-    <h3>Upload Your Base Resume</h3>
+    <h3>Resume Management</h3>
     <div class="file-select-container">
       <div class="file-input-wrapper">
-        <input type="file" id="resumeFile" class="file-input" accept=".pdf,.doc,.docx,.txt">
-        <label for="resumeFile" class="file-input-label">📁</label>
-      </div>
-      <div class="select-wrapper">
-        <label for="resumeSelect">Select Resume Category</label>
-        <select id="resumeSelect">
-          <option value="marketing-resume">Marketing Resume</option>
-          <option value="developer-resume">Developer Resume</option>
-          <option value="custom-resume">Custom Resume</option>
-          <option value="uploaded-resume">Uploaded Resume</option>
-        </select>
+        <input type="file" id="resumeFile" class="file-input" accept=".pdf,.doc,.docx,.txt" multiple="false">
+        <label for="resumeFile" class="file-input-label">+</label>
       </div>
     </div>
     <div class="file-info" id="fileInfo">No file selected</div>
+    
+    <!-- Resume List -->
+    <div class="resume-list" id="resumeList">
+      <div class="resume-list-header">
+        <span>Your Resumes</span>
+        <span class="resume-count" id="resumeCount">0 resumes</span>
+      </div>
+      <div class="resume-items" id="resumeItems">
+        <!-- Resume items will be added here dynamically -->
+      </div>
+    </div>
   </div>
-  
-     <div style="margin-top: 16px; display: none;">
-     <textarea id="jobDesc" placeholder="Job description will be automatically scraped from the current page...&#10;&#10;💡 Tip: The extension automatically extracts job descriptions when you visit job sites. You can also paste your own description here."></textarea>
-   </div>
 
-  <!-- Results Section -->
+
+  
+  <!-- Job Description Text Box -->
+  <div class="job-desc-text-box fade-in">
+    <div class="text-box-header">
+      <label for="jobDesc">Job Description</label>
+      <div class="header-buttons">
+        <button id="manualInputBtn" class="manual-input-btn">✏️ Manual</button>
+        <button id="scrapeAgainBtn" class="scrape-again-btn">🔄 Scrape</button>
+      </div>
+    </div>
+    <div id="jobTitleDisplay" class="job-title-display" style="display: none;"></div>
+    <textarea id="jobDesc" placeholder="Job description will be automatically scraped from the current page...&#10;&#10;💡 Tip: If scraping fails, click 'Manual' to paste your own job description."></textarea>
+    <div class="text-box-info" id="textBoxInfo">
+      <span class="char-count" id="charCount">0 characters</span>
+      <span class="scrape-status" id="scrapeStatus"></span>
+    </div>
+  </div>
+
+    <!-- Results Section -->
   <div id="resultsSection" class="results-section">
     <div class="resume-preview" id="resumePreview">
       <!-- Resume preview content will be inserted here -->
     </div>
-
-    <div class="action-buttons">
-      <button id="regenerateBtn" class="secondary">Regenerate</button>
-    </div>
   </div>
 
-  <!-- Spacer for better button positioning -->
-  <div style="height: 12px;"></div>
-
   <div class="create-buttons fade-in">
-    <button id="createResumeBtn" class="info">Rezz them</button>
+    <button id="createResumeBtn" class="info">Generate Cover Letter & Resume</button>
   </div>
 
   <script src="popup.js"></script>

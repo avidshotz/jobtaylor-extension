@@ -38,9 +38,57 @@ function extractFromZipRecruiter() {
     }
 }
 
+// Extract job title from the page
+function extractJobTitle() {
+    console.log('🔍 Extracting job title...');
+    
+    // Try common job title selectors
+    const titleSelectors = [
+        '[data-testid="jobTitle"]',
+        '[data-testid="job-title"]',
+        '.jobTitle',
+        '.job-title',
+        '.job-header-title',
+        '.job-details-title',
+        'h1[class*="job"]',
+        'h2[class*="job"]',
+        'h1[class*="title"]',
+        'h2[class*="title"]',
+        '[class*="job-title"]',
+        '[class*="jobTitle"]',
+        'h1',
+        'h2'
+    ];
+    
+    for (const selector of titleSelectors) {
+        const elements = document.querySelectorAll(selector);
+        for (const element of elements) {
+            const text = element.innerText || element.textContent;
+            if (text && text.trim().length > 3 && text.trim().length < 100) {
+                // Skip if it looks like navigation or other non-job titles
+                if (!text.toLowerCase().includes('jobs') && 
+                    !text.toLowerCase().includes('search') &&
+                    !text.toLowerCase().includes('results') &&
+                    !text.toLowerCase().includes('apply') &&
+                    !text.toLowerCase().includes('save') &&
+                    !text.toLowerCase().includes('report')) {
+                    console.log('✅ Found job title:', text.trim());
+                    return text.trim();
+                }
+            }
+        }
+    }
+    
+    console.log('❌ No job title found');
+    return null;
+}
+
 // Extract job description with retry mechanism
 async function extractFromZipRecruiterWithRetry() {
     console.log('🔍 Extracting job description from ZipRecruiter (with retry)...');
+    
+    // Extract job title first
+    const jobTitle = extractJobTitle();
     
     // First attempt
     let result = extractFromZipRecruiter();
@@ -53,7 +101,11 @@ async function extractFromZipRecruiterWithRetry() {
         result = extractFromZipRecruiter();
     }
     
-    return result;
+    // Return both job title and description
+    return {
+        jobTitle: jobTitle,
+        jobDescription: result
+    };
 }
 
 // Extract from search results page (what user is currently looking at)
@@ -1378,11 +1430,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         // Handle async extraction
         (async () => {
             try {
-                const jobDescription = await extractFromZipRecruiterWithRetry();
-                console.log('✅ Extracted job description:', jobDescription ? 'Success' : 'Failed');
+                const result = await extractFromZipRecruiterWithRetry();
+                console.log('✅ Extracted job data:', result ? 'Success' : 'Failed');
                 
-                if (jobDescription) {
-                    sendResponse({ success: true, jobDescription: jobDescription });
+                if (result && result.jobDescription) {
+                    sendResponse({ 
+                        success: true, 
+                        jobDescription: result.jobDescription,
+                        jobTitle: result.jobTitle
+                    });
                 } else {
                     // Check if we're on a search results page using the same logic as the main function
                     const jobCards = document.querySelectorAll('[data-testid="jobCard"], .jobCard, .job-card, .search-result, .job-listing');
