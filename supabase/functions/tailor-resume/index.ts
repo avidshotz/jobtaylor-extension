@@ -356,6 +356,14 @@ serve(async (req)=>{
      }
                                        // Parse request body (same format as extension sends)
        const { jobDescription, resumeId, userId, fullExperience, resumeName, tabTitle, previousResume, resumeHistory } = await req.json();
+       
+       // Log the received resume content for debugging
+       console.log('📥 Received resume content from client:', {
+         resumeId,
+         resumeName,
+         fullExperienceLength: fullExperience ? fullExperience.length : 0,
+         fullExperiencePreview: fullExperience ? fullExperience.substring(0, 200) + '...' : 'No content'
+       });
     if (!jobDescription) {
       return new Response(JSON.stringify({
         error: 'Job description is required'
@@ -454,10 +462,44 @@ serve(async (req)=>{
 
 COPY THE TEMPLATES EXACTLY: You must copy the HTML templates below EXACTLY as written, including every single style attribute. Do not modify, remove, or add any styling. Every element must have the font-family:'Times New Roman', Times, serif declaration.
 
-<div style="font-family:'Times New Roman', Times, serif; color:#000; max-width:750px; margin:40px auto;">
+IMPORTANT: You MUST extract the user's personal information from their resume content and use it to replace the bracketed placeholders. 
+
+Extract and use:
+- [NAME] - Use the person's actual name from their resume
+- [CITY, STATE] - Use their actual location from their resume  
+- [PHONE] - Use their actual phone number from their resume
+- [EMAIL] - Use their actual email from their resume
+- [LINKEDIN] - Use their LinkedIn if available, otherwise omit this section
+- [PORTFOLIO] - Use their portfolio if available, otherwise omit this section
+- [JOB TITLE] - Use their actual job titles from their resume
+- [COMPANY] - Use their actual company names from their resume
+- [LOCATION] - Use their actual work locations from their resume
+- [DATES] - Use their actual employment dates from their resume
+- [ACHIEVEMENT] - Use their actual achievements and responsibilities from their resume
+- [UNIVERSITY] - Use their actual university/education from their resume
+- [DEGREE] - Use their actual degree from their resume
+- [FIELD] - Use their actual field of study from their resume
+- [TECH SKILLS] - Use their actual technical skills from their resume
+- [SOFT SKILLS] - Use their actual soft skills from their resume
+
+DO NOT leave any bracketed placeholders in the final output. Every [BRACKET] must be replaced with actual content from the user's resume.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Resume</title>
+    <style>
+        body {margin: 0; padding: 0; background: white;}
+        .center-container {display: flex !important; justify-content: center !important; margin: 40px 0 !important;}
+    </style>
+</head>
+<body>
+    <div class="center-container">
+        <div style="font-family:'Times New Roman', Times, serif; color:#000; max-width:750px;">
 
   <!-- Name -->
-  <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; margin-bottom:5px; text-align:center;">[NAME]</div>
+  <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; font-style:italic; margin-bottom:5px; text-align:center;">[NAME]</div>
 
   <!-- Contact Info -->
   <div style="font-family:'Times New Roman', Times, serif; font-size:9pt; margin-bottom:20px;">[CITY, STATE] | [PHONE] | [EMAIL] | [LINKEDIN] | [PORTFOLIO]</div>
@@ -493,7 +535,11 @@ COPY THE TEMPLATES EXACTLY: You must copy the HTML templates below EXACTLY as wr
     <b>Professional:</b> [SOFT SKILLS]
   </div>
 
-</div>
+        </div>
+    </div>
+</body>
+</html>
+
 
 use this text format on this resume to make a pdf.
 
@@ -557,7 +603,19 @@ Always output a dense, customized resume that looks purpose-built for the job
 Your response should be formatted in clean, structured HTML ready for export to PDF. Do not include unnecessary boilerplate or explanations—just the resume and cover letter output.
 
 COVER LETTER TEMPLATE:
-<div style="font-family:'Times New Roman', Times, serif; color:#000; max-width:750px; margin:40px auto;">
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cover Letter</title>
+    <style>
+        body {margin: 0; padding: 0; background: white;}
+        .center-container {display: flex !important; justify-content: center !important; margin: 40px 0 !important;}
+    </style>
+</head>
+<body>
+    <div class="center-container">
+        <div style="font-family:'Times New Roman', Times, serif; color:#000; max-width:750px;">
 
   <!-- Header -->
   <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; margin-bottom:5px;">[FULL NAME]</div>
@@ -599,7 +657,11 @@ COVER LETTER TEMPLATE:
   <!-- Signature -->
   <div style="font-family:'Times New Roman', Times, serif; font-size:10pt;">Sincerely,<br><br>[FULL NAME]</div>
 
-</div>
+        </div>
+    </div>
+</body>
+</html>
+
 
 CRITICAL INSTRUCTIONS: You MUST copy the EXACT template format provided above. Do not change ANY font-family declarations, do not modify the HTML structure, do not add any additional styling, and do not remove any existing styling. Copy the templates EXACTLY as shown, including every single style attribute. Every div, li, and text element MUST have the font-family:'Times New Roman', Times, serif declaration.
 
@@ -640,13 +702,35 @@ Format: ===RESUME=== [Complete HTML resume using template above] ===END_RESUME==
         console.log('🧠 No resume history found - starting fresh');
       }
 
-                                                const userPrompt = `Create resume and cover letter for:
-   
-   JOB: ${compressedJobDescription}
-   
-   EXPERIENCE: ${fullExperience || 'No details provided'}
-   
-   TODAY'S DATE: ${formattedDate}${memoryContext}
+                                                const userPrompt = `Create a tailored resume and cover letter using the user's actual information from their resume.
+
+JOB DESCRIPTION: ${compressedJobDescription}
+
+USER'S RESUME CONTENT: ${fullExperience || 'No details provided'}
+
+TODAY'S DATE: ${formattedDate}${memoryContext}
+
+CRITICAL INSTRUCTION: You MUST extract the user's actual information from their resume content and use it to replace ALL bracketed placeholders. 
+
+STEP-BY-STEP PROCESS:
+1. Read the user's resume content carefully
+2. Extract their name, contact info, work experience, education, and skills
+3. Replace each bracketed placeholder with their actual information:
+   - [NAME] → Their actual name from resume
+   - [CITY, STATE] → Their actual location from resume
+   - [PHONE] → Their actual phone number from resume
+   - [EMAIL] → Their actual email from resume
+   - [JOB TITLE] → Their actual job titles from resume
+   - [COMPANY] → Their actual company names from resume
+   - [DATES] → Their actual employment dates from resume
+   - [ACHIEVEMENT] → Their actual achievements from resume
+   - [UNIVERSITY] → Their actual university from resume
+   - [DEGREE] → Their actual degree from resume
+   - [FIELD] → Their actual field of study from resume
+   - [TECH SKILLS] → Their actual technical skills from resume
+   - [SOFT SKILLS] → Their actual soft skills from resume
+
+DO NOT leave any bracketed placeholders in the final output. Every [BRACKET] must be replaced with real information from the user's resume.
    `;
 
             // Log the complete prompt for testing in ChatGPT
@@ -751,9 +835,44 @@ Format: ===RESUME=== [Complete HTML resume using template above] ===END_RESUME==
       console.log('OpenAI Response:', result);
       console.log('OpenAI Response Length:', result?.length || 0);
     }
-    // Parse the structured response
-    const resumeMatch = result.match(/===RESUME===\n([\s\S]*?)\n===END_RESUME===/);
-    const coverLetterMatch = result.match(/===COVER_LETTER===\n([\s\S]*?)\n===END_COVER_LETTER===/);
+    
+    // Always log a preview of the AI response for debugging
+    console.log('🤖 AI Response Preview (first 1000 chars):', result?.substring(0, 1000));
+    console.log('🤖 AI Response contains bracketed placeholders:', result?.includes('[') && result?.includes(']'));
+    console.log('🤖 AI Response contains error message:', result?.toLowerCase().includes('sorry') || result?.toLowerCase().includes('error'));
+    // Parse the structured response with more flexible matching
+    console.log('🔍 Parsing AI response for resume and cover letter sections...');
+    
+    // Try multiple patterns to find resume and cover letter sections
+    let resumeMatch = result.match(/===RESUME===\n([\s\S]*?)\n===END_RESUME===/);
+    let coverLetterMatch = result.match(/===COVER_LETTER===\n([\s\S]*?)\n===END_COVER_LETTER===/);
+    
+    // If the standard format doesn't work, try alternative patterns
+    if (!resumeMatch) {
+      console.log('🔍 Standard resume format not found, trying alternative patterns...');
+      resumeMatch = result.match(/===RESUME===([\s\S]*?)===END_RESUME===/);
+    }
+    if (!coverLetterMatch) {
+      console.log('🔍 Standard cover letter format not found, trying alternative patterns...');
+      coverLetterMatch = result.match(/===COVER_LETTER===([\s\S]*?)===END_COVER_LETTER===/);
+    }
+    
+    // If still not found, try to find by content patterns
+    if (!resumeMatch) {
+      console.log('🔍 Looking for resume content by HTML patterns...');
+      const resumeHtmlMatch = result.match(/(<div[^>]*style="font-family:'Times New Roman'[^>]*>[\s\S]*?<\/div>)/i);
+      if (resumeHtmlMatch) {
+        resumeMatch = [null, resumeHtmlMatch[1]];
+      }
+    }
+    
+    if (!coverLetterMatch) {
+      console.log('🔍 Looking for cover letter content by patterns...');
+      const coverLetterPattern = result.match(/(Dear Hiring Manager[\s\S]*?Sincerely[\s\S]*?<\/div>)/i);
+      if (coverLetterPattern) {
+        coverLetterMatch = [null, coverLetterPattern[1]];
+      }
+    }
     if (VERBOSE_LOGGING) {
       console.log('Resume Match:', !!resumeMatch);
       console.log('Cover Letter Match:', !!coverLetterMatch);
@@ -766,6 +885,12 @@ Format: ===RESUME=== [Complete HTML resume using template above] ===END_RESUME==
     }
     let resumeContent = resumeMatch ? resumeMatch[1].trim() : null;
     let coverLetterContent = coverLetterMatch ? coverLetterMatch[1].trim() : null;
+    
+    // Check if AI returned an error message instead of content
+    if (result.toLowerCase().includes('sorry') || result.toLowerCase().includes('error') || result.toLowerCase().includes('no resume content')) {
+      console.log('⚠️ AI returned an error message instead of content');
+      console.log('⚠️ This usually means no resume content was provided to the AI');
+    }
          // Fallback: if parsing failed, try to extract content from the raw response
      if (!resumeContent || !coverLetterContent) {
        if (VERBOSE_LOGGING) {
@@ -785,19 +910,46 @@ Format: ===RESUME=== [Complete HTML resume using template above] ===END_RESUME==
           coverLetterContent = coverLetterHtmlMatch[0];
         }
       }
-             // If still no content, use the raw response
-       if (!resumeContent) {
-         if (VERBOSE_LOGGING) {
-           console.log('⚠️ Using raw response as resume content');
+             // If still no content, try to split the response intelligently
+         if (!resumeContent || !coverLetterContent) {
+           console.log('🔍 Attempting to split response intelligently...');
+           
+           // Look for cover letter indicators in the response
+           const coverLetterStart = result.toLowerCase().indexOf('dear hiring manager');
+           const coverLetterEnd = result.toLowerCase().indexOf('sincerely');
+           
+           if (coverLetterStart !== -1 && coverLetterEnd !== -1) {
+             console.log('🔍 Found cover letter indicators, splitting content...');
+             
+             // Split the content: everything before "Dear Hiring Manager" is resume
+             const beforeCoverLetter = result.substring(0, coverLetterStart).trim();
+             const coverLetterSection = result.substring(coverLetterStart).trim();
+             
+             if (!resumeContent && beforeCoverLetter.length > 100) {
+               resumeContent = beforeCoverLetter;
+               console.log('✅ Extracted resume content from split');
+             }
+             
+             if (!coverLetterContent && coverLetterSection.length > 100) {
+               coverLetterContent = coverLetterSection;
+               console.log('✅ Extracted cover letter content from split');
+             }
+           }
          }
-         resumeContent = result || 'Error: No content generated';
-       }
-       if (!coverLetterContent) {
-         if (VERBOSE_LOGGING) {
-           console.log('⚠️ Using raw response as cover letter content');
+         
+         // Final fallback: use the raw response
+         if (!resumeContent) {
+           if (VERBOSE_LOGGING) {
+             console.log('⚠️ Using raw response as resume content');
+           }
+           resumeContent = result || 'Error: No content generated';
          }
-         coverLetterContent = result || 'Error: No content generated';
-       }
+         if (!coverLetterContent) {
+           if (VERBOSE_LOGGING) {
+             console.log('⚠️ Using raw response as cover letter content');
+           }
+           coverLetterContent = result || 'Error: No content generated';
+         }
     }
     // Sanitize content to prevent URI malformed errors in PDF service
     // Remove or replace characters that might cause issues
@@ -809,8 +961,58 @@ Format: ===RESUME=== [Complete HTML resume using template above] ===END_RESUME==
       .replace(/\u2026/g, '...') // Replace ellipsis
       .trim();
     }
+
+    // Function to replace any remaining bracketed placeholders with fallback text
+    function replaceBracketedPlaceholders(content) {
+      if (!content) return content;
+      
+      const replacements = {
+        '\\[NAME\\]': 'Your Name',
+        '\\[CITY, STATE\\]': 'City, State',
+        '\\[PHONE\\]': 'Phone Number',
+        '\\[EMAIL\\]': 'Email Address',
+        '\\[LINKEDIN\\]': 'LinkedIn Profile',
+        '\\[PORTFOLIO\\]': 'Portfolio',
+        '\\[JOB TITLE\\]': 'Job Title',
+        '\\[COMPANY\\]': 'Company Name',
+        '\\[LOCATION\\]': 'Location',
+        '\\[DATES\\]': 'Dates',
+        '\\[ACHIEVEMENT\\]': 'Achievement or Responsibility',
+        '\\[UNIVERSITY\\]': 'University Name',
+        '\\[DEGREE\\]': 'Degree',
+        '\\[FIELD\\]': 'Field of Study',
+        '\\[TECH SKILLS\\]': 'Technical Skills',
+        '\\[SOFT SKILLS\\]': 'Soft Skills',
+        '\\[FULL NAME\\]': 'Your Full Name',
+        '\\[PHONE NUMBER\\]': 'Phone Number',
+        '\\[EMAIL ADDRESS\\]': 'Email Address',
+        '\\[DATE\\]': 'Current Date',
+        '\\[COMPANY NAME\\]': 'Company Name',
+        '\\[OPENING PARAGRAPH.*?\\]': 'Opening paragraph about your interest in the position...',
+        '\\[CORE EXPERIENCE PARAGRAPH.*?\\]': 'Core experience paragraph highlighting relevant achievements...',
+        '\\[SUPPLEMENTAL EXPERIENCE.*?\\]': 'Additional experience and training relevant to the role...',
+        '\\[AVAILABILITY.*?\\]': 'Availability and contact information...',
+        '\\[CLOSING STATEMENT.*?\\]': 'Closing statement expressing gratitude and enthusiasm...'
+      };
+      
+      let processedContent = content;
+      for (const [pattern, replacement] of Object.entries(replacements)) {
+        processedContent = processedContent.replace(new RegExp(pattern, 'gi'), replacement);
+      }
+      
+      // Log if any replacements were made
+      if (processedContent !== content) {
+        console.log('🔧 Replaced bracketed placeholders with fallback text');
+      }
+      
+      return processedContent;
+    }
     resumeContent = sanitizeContent(resumeContent);
     coverLetterContent = sanitizeContent(coverLetterContent);
+    
+    // Replace any remaining bracketed placeholders with fallback text
+    resumeContent = replaceBracketedPlaceholders(resumeContent);
+    coverLetterContent = replaceBracketedPlaceholders(coverLetterContent);
          if (VERBOSE_LOGGING) {
        console.log('Final content lengths:', {
          resumeContent: resumeContent?.length || 0,

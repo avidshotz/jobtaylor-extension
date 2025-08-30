@@ -3,6 +3,54 @@
 console.log('🔧 Rezlie content script loaded on:', window.location.href);
 window.rezlieContentScriptLoaded = true;
 
+// Check if this page should be processed for job description extraction
+function shouldProcessPage() {
+    const currentUrl = window.location.href;
+    
+    // Skip Supabase dashboard pages to avoid React conflicts
+    if (currentUrl.includes('supabase.com/dashboard')) {
+        console.log('🔧 Skipping Supabase dashboard page to avoid React conflicts');
+        return false;
+    }
+    
+    // Skip other non-job-related pages
+    if (currentUrl.includes('supabase.com') && !currentUrl.includes('job')) {
+        console.log('🔧 Skipping non-job Supabase page');
+        return false;
+    }
+    
+    // Process ZipRecruiter pages
+    if (currentUrl.includes('ziprecruiter.com')) {
+        console.log('🔧 Processing ZipRecruiter page for job description extraction');
+        return true;
+    }
+    
+    // Process other job sites (add more as needed)
+    if (currentUrl.includes('indeed.com') || 
+        currentUrl.includes('linkedin.com/jobs') ||
+        currentUrl.includes('glassdoor.com') ||
+        currentUrl.includes('monster.com')) {
+        console.log('🔧 Processing job site page for job description extraction');
+        return true;
+    }
+    
+    // For other pages, check if they contain job-related content
+    const hasJobContent = document.body && (
+        document.body.textContent.toLowerCase().includes('job description') ||
+        document.body.textContent.toLowerCase().includes('responsibilities') ||
+        document.body.textContent.toLowerCase().includes('requirements') ||
+        document.body.textContent.toLowerCase().includes('qualifications')
+    );
+    
+    if (hasJobContent) {
+        console.log('🔧 Page contains job-related content, processing for extraction');
+        return true;
+    }
+    
+    console.log('🔧 Page not relevant for job description extraction, skipping');
+    return false;
+}
+
 // Extract job description from ZipRecruiter search results page
 function extractZipRecruiterJobDescription() {
     console.log('🔍 Extracting job description from ZipRecruiter...');
@@ -249,6 +297,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     
     if (request.action === 'extractJobDescription') {
         try {
+            // Check if this page should be processed
+            if (!shouldProcessPage()) {
+                console.log('🔧 Page not suitable for job description extraction');
+                sendResponse({ 
+                    success: false, 
+                    error: 'This page is not suitable for job description extraction. Please navigate to a job listing page.' 
+                });
+                return true;
+            }
+            
             console.log('🔍 Starting job description extraction...');
             console.log('🔍 compressJobDescription function available:', typeof compressJobDescription === 'function');
             

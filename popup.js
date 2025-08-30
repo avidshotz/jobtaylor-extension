@@ -120,9 +120,22 @@ class RezlieApp {
         'supabase_session', 'userResumes', 'selectedResumeId'
       ]);
       
+      console.log('📦 Storage result:', {
+        hasJobText: !!result.jobText,
+        jobTextLength: result.jobText ? result.jobText.length : 0,
+        hasJobTitle: !!result.jobTitle,
+        hasCredits: !!result.credits,
+        hasBarbieMode: !!result.barbieMode,
+        hasUserResumes: !!result.userResumes,
+        hasSelectedResumeId: !!result.selectedResumeId
+      });
+      
       // Load job description
       if (result.jobText) {
+        console.log('📝 Loading saved job description:', result.jobText.substring(0, 100) + '...');
         this.ui.setJobDescription(result.jobText);
+      } else {
+        console.log('📝 No saved job description found');
       }
       
       // Load job title
@@ -175,10 +188,22 @@ class RezlieApp {
     const fileInput = document.getElementById('resumeFile');
     if (!fileInput) return;
 
-    fileInput.addEventListener('change', (event) => {
+    fileInput.addEventListener('change', async (event) => {
       const file = event.target.files[0];
       if (file) {
-        this.resumeManager.addResume(file);
+        console.log('📄 File selected:', {
+          name: file.name,
+          size: file.size,
+          type: file.type
+        });
+        
+        try {
+          await this.resumeManager.addResume(file);
+          console.log('✅ Resume uploaded and content read successfully');
+        } catch (error) {
+          console.error('❌ Error uploading resume:', error);
+          alert('Error uploading resume: ' + error.message);
+        }
         event.target.value = ''; // Clear input
       }
     });
@@ -293,7 +318,7 @@ class RezlieApp {
 
       const selectedResume = this.resumeManager.getSelectedResume();
       if (!selectedResume) {
-        this.ui.showError('No resume selected. Please upload and select a resume first.');
+        this.ui.showError('No resume uploaded! Please upload your resume first by clicking the "+" button in the Resume Management section, then try again.');
         return;
       }
 
@@ -311,9 +336,6 @@ class RezlieApp {
           console.log('💰 Updated credits:', result.rateLimit.remaining);
           // The UI will update credits display on next refresh
         }
-        
-        // Display results in the UI
-        this.ui.displayResults(result.resume, result.coverLetter);
       } else {
         if (result.requiresAuth) {
           this.ui.showError('Please sign in to generate resumes. Click "Get Hired" to sign in.');
@@ -471,17 +493,78 @@ class RezlieApp {
         resumeHistory: [] // Could be enhanced to include resume history
       };
 
+      console.log('📤 Resume content being sent to AI:', {
+        resumeId: resume.id,
+        resumeName: resume.name,
+        contentLength: resume.content ? resume.content.length : 0,
+        contentPreview: resume.content ? resume.content.substring(0, 200) + '...' : 'No content',
+        hasContent: !!resume.content
+      });
+      
+      if (!resume.content) {
+        console.error('❌ CRITICAL: Resume has no content! This will cause blank PDFs.');
+        
+        // Test PDF generation with a simple template to verify the process works
+        console.log('🧪 Testing PDF generation with simple template...');
+        const testHTML = `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <style>
+              body { font-family: Arial, sans-serif; margin: 20px; }
+              h1 { color: #333; }
+              p { line-height: 1.6; }
+            </style>
+          </head>
+          <body>
+            <h1>Test Resume</h1>
+            <p>This is a test to verify PDF generation works.</p>
+            <p>If you see this in a PDF, the generation process is working.</p>
+          </body>
+          </html>
+        `;
+        
+        try {
+          const testPDF = await this.generatePDFFromHTML(testHTML, {
+            filename: 'test.pdf',
+            orientation: 'portrait',
+            pageSize: 'a4'
+          });
+          console.log('✅ Test PDF generation successful - PDF process is working');
+        } catch (error) {
+          console.error('❌ Test PDF generation failed:', error);
+        }
+      }
+
       console.log('📤 Sending request to API...');
       
-      // Call the Supabase Edge Function
-      const response = await fetch('https://sdlmyaffbnjkmzwpdwqp.supabase.co/functions/v1/tailor-resume', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${await auth?.getAccessToken() || ''}`
-        },
-        body: JSON.stringify(requestData)
-      });
+      console.log('📤 Making API request to Supabase...');
+      
+      // Call the Supabase Edge Function with timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 60000); // 60 second timeout
+      
+      let response;
+      try {
+        response = await fetch('https://sdlmyaffbnjkmzwpdwqp.supabase.co/functions/v1/tailor-resume', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${await auth?.getAccessToken() || ''}`
+          },
+          body: JSON.stringify(requestData),
+          signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        console.log('📤 API response received, status:', response.status);
+      } catch (error) {
+        clearTimeout(timeoutId);
+        if (error.name === 'AbortError') {
+          throw new Error('API request timed out after 60 seconds');
+        }
+        throw error;
+      }
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -507,22 +590,57 @@ class RezlieApp {
         }
       }
 
-      const result = await response.json();
-      console.log('✅ API Response received:', result);
+      let result;
+      try {
+        result = await response.json();
+        console.log('✅ API Response received:', result);
+      } catch (error) {
+        console.error('❌ Error parsing API response:', error);
+        throw new Error('Failed to parse API response: ' + error.message);
+      }
 
+      console.log('📊 API Response Analysis:');
+      console.log('📊 Success:', result.success);
+      console.log('📊 Has resumeHTML:', !!result.resumeHTML);
+      console.log('📊 Has coverLetterHTML:', !!result.coverLetterHTML);
+      console.log('📊 Resume HTML length:', result.resumeHTML?.length || 0);
+      console.log('📊 Cover letter HTML length:', result.coverLetterHTML?.length || 0);
+      
       if (result.success && result.resumeHTML && result.coverLetterHTML) {
         // Generate PDFs
-        const resumePDF = await this.generatePDFFromHTML(result.resumeHTML, {
-          filename: result.resumeFileName || 'Resume.pdf',
-          orientation: 'portrait',
-          pageSize: 'a4'
-        });
+        console.log('📄 Starting PDF generation for resume...');
+        console.log('📄 Resume HTML length:', result.resumeHTML?.length || 0);
+        console.log('📄 Resume filename:', result.resumeFileName || 'Resume.pdf');
+        
+        let resumePDF;
+        try {
+          resumePDF = await this.generatePDFFromHTML(result.resumeHTML, {
+            filename: result.resumeFileName || 'Resume.pdf',
+            orientation: 'portrait',
+            pageSize: 'a4'
+          });
+          console.log('✅ Resume PDF generated successfully');
+        } catch (error) {
+          console.error('❌ Resume PDF generation failed:', error);
+          throw error;
+        }
 
-        const coverLetterPDF = await this.generatePDFFromHTML(result.coverLetterHTML, {
-          filename: result.coverLetterFileName || 'CoverLetter.pdf',
-          orientation: 'portrait',
-          pageSize: 'a4'
-        });
+        console.log('📄 Starting PDF generation for cover letter...');
+        console.log('📄 Cover letter HTML length:', result.coverLetterHTML?.length || 0);
+        console.log('📄 Cover letter filename:', result.coverLetterFileName || 'CoverLetter.pdf');
+        
+        let coverLetterPDF;
+        try {
+          coverLetterPDF = await this.generatePDFFromHTML(result.coverLetterHTML, {
+            filename: result.coverLetterFileName || 'CoverLetter.pdf',
+            orientation: 'portrait',
+            pageSize: 'a4'
+          });
+          console.log('✅ Cover letter PDF generated successfully');
+        } catch (error) {
+          console.error('❌ Cover letter PDF generation failed:', error);
+          throw error;
+        }
 
         return {
           success: true,
@@ -555,6 +673,12 @@ class RezlieApp {
     return new Promise((resolve, reject) => {
       try {
         console.log('📄 Generating PDF from HTML...');
+        console.log('📄 HTML Content for PDF Generation:');
+        console.log('='.repeat(50));
+        console.log(html);
+        console.log('='.repeat(50));
+        console.log(`📄 HTML Length: ${html.length} characters`);
+        console.log(`📄 Filename: ${settings.filename}`);
         
         // Create a temporary div to render the HTML
         const tempDiv = document.createElement('div');
@@ -598,6 +722,10 @@ class RezlieApp {
                 return;
               }
 
+              console.log('🎨 Starting html2canvas conversion...');
+              console.log('🎨 Temp div content:', tempDiv.innerHTML.substring(0, 200) + '...');
+              console.log('🎨 Temp div scroll height:', tempDiv.scrollHeight);
+              
               // Generate PDF
               html2canvas(tempDiv, {
                 scale: 2,
@@ -607,6 +735,8 @@ class RezlieApp {
                 width: 800,
                 height: tempDiv.scrollHeight
               }).then(canvas => {
+                console.log('✅ html2canvas conversion successful');
+                console.log('🎨 Canvas dimensions:', canvas.width, 'x', canvas.height);
                 const imgData = canvas.toDataURL('image/png');
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({
@@ -651,6 +781,7 @@ class RezlieApp {
                 resolve(pdfBlob);
                 
               }).catch(error => {
+                console.error('❌ html2canvas conversion failed:', error);
                 document.body.removeChild(tempDiv);
                 reject(error);
               });
@@ -693,7 +824,7 @@ class ResumeManager {
   /**
    * Add a new resume
    */
-  addResume(file) {
+  async addResume(file) {
     const resumeId = 'resume_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
     const resume = {
       id: resumeId,
@@ -715,8 +846,48 @@ class ResumeManager {
     this.saveToStorage();
     this.updateUI();
     
+    // Read the file content and wait for it to complete
+    await this.readFileContent(file, resumeId);
+    
     console.log('📄 Added resume:', file.name);
     return resumeId;
+  }
+
+  /**
+   * Read file content and store it in the resume
+   */
+  readFileContent(file, resumeId) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      
+      reader.onload = (event) => {
+        const content = event.target.result;
+        console.log('📄 FileReader onload triggered');
+        console.log('📄 Raw file content length:', content.length);
+        console.log('📄 Raw file content preview:', content.substring(0, 200) + '...');
+        
+        // Find and update the resume with content
+        const resume = this.resumes.find(r => r.id === resumeId);
+        if (resume) {
+          resume.content = content;
+          this.saveToStorage();
+          console.log('📄 Resume content stored successfully');
+          console.log('📄 Read resume content:', content.substring(0, 100) + '...');
+          resolve(content);
+        } else {
+          console.error('❌ Resume not found after reading file');
+          reject(new Error('Resume not found after reading file'));
+        }
+      };
+      
+      reader.onerror = (error) => {
+        console.error('❌ Error reading file:', error);
+        reject(error);
+      };
+      
+      // Read as text
+      reader.readAsText(file);
+    });
   }
 
   /**
@@ -818,13 +989,27 @@ class ResumeManager {
           </div>
         </div>
         <div class="resume-item-actions">
-          <button class="resume-action-btn select-btn" onclick="app.resumeManager.selectResume('${resume.id}')">
+          <button class="resume-action-btn select-btn" data-resume-id="${resume.id}">
             ${resume.id === this.selectedResumeId ? '✓ Selected' : 'Select'}
           </button>
-          <button class="resume-action-btn delete" onclick="app.resumeManager.deleteResume('${resume.id}')">Delete</button>
+          <button class="resume-action-btn delete" data-resume-id="${resume.id}">Delete</button>
         </div>
         <div class="resume-item-indicator">${resume.id === this.selectedResumeId ? '✓' : '→'}</div>
       `;
+
+      // Add event listeners for buttons
+      const selectBtn = resumeItem.querySelector('.select-btn');
+      const deleteBtn = resumeItem.querySelector('.delete');
+      
+      selectBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.selectResume(resume.id);
+      });
+      
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.deleteResume(resume.id);
+      });
 
       // Make entire item clickable
       resumeItem.addEventListener('click', (e) => {
